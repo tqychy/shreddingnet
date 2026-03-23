@@ -2,6 +2,8 @@
 
 Here is the official implementation code for paper: *ShreddingNet: Coarse-to-Fine Restoration for Multi-Source Shredded Manuscripts*.
 
+![pic](./assets/result.png)
+
 ## Dependencies
 We use the conda environment to manage our dependencies. You can create and activate a conda environment using the following command:
 ```bash
