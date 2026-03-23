@@ -12,12 +12,12 @@ conda activate shreddingnet
 ## Datasets
 
 The raw datasets are categorized into two types: 
-1. [art_2192](https://huggingface.co/datasets/Anonymous114514/art_2192), consists of 2,192 high-quality traditional Chinese landscape paintings. All paintings are sized $512\times 512$, from the four sources: 
+1. art_2192, consists of 2,192 high-quality traditional Chinese landscape paintings. All paintings are sized $512\times 512$, from the four sources: 
    + Princeton University Art Museum
    + Harvard University Art Museum,
    + Metropolitan Museum of Art
    + Smithsonian's Freer Gallery of Art.
-2. [pex_2000](https://huggingface.co/datasets/Anonymous114514/pex_2000), contains 2,000 high-resolution digital photographs resized and cropped from free-use stock photos from Pexels. All the images have minimum dimensions of 768p and maximum dimensions that are multiples of 32.
+2. pex_2000, contains 2,000 high-resolution digital photographs resized and cropped from free-use stock photos from Pexels. All the images have minimum dimensions of 768p and maximum dimensions that are multiples of 32.
 
 Each dataset contains three PKL files, namely train_set.pkl, valid_set.pkl, and test_set.pkl. The data structure of each PKL file is as follows:
 ```python
@@ -35,7 +35,7 @@ Each dataset contains three PKL files, namely train_set.pkl, valid_set.pkl, and 
 }
 ```
 
-We provide download links for the two datasets used in this study ([art_2192](https://huggingface.co/datasets/Anonymous114514/art_2192) and [pex_2000](https://huggingface.co/datasets/Anonymous114514/pex_2000)). You need to download the `test_set.pkl` files corresponding to each dataset and place them in the `./dataset/2192` directory (for art_2192) and the `./dataset/2000_pex` directory (for pex_2000). If you intend to use a different directory, please modify the `TEST_DATA_PATH` field in the corresponding configuration file under the `./config` directory to point to the directory containing the test set.
+We provide [download links](https://huggingface.co/datasets/tqychy/shreddingnet_datasets) for the two datasets used in this study. You need to download the `test_set.pkl` files corresponding to each dataset and place them in the `./dataset/2192` directory (for art_2192) and the `./dataset/2000_pex` directory (for pex_2000). If you intend to use a different directory, please modify the `TEST_DATA_PATH` field in the corresponding configuration file under the `./config` directory to point to the directory containing the test set.
 
 If you wish to synthesize a dataset using your own data, prepare the images and place them in a single directory. Configure the settings by following the example of the configuration files in the `./config/build_dataset` directory, and then run `bash ./dataset/build.sh` to generate the dataset.
 
