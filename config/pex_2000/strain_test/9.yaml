@@ -1,0 +1,47 @@
+DATASET:
+  ADD_STRAINS: True
+  CONTOUR_IMAGE_SIZE: 1400
+  CONTOUR_MAX_LEN: 2400
+  MAX_EDGES: 100
+  MAX_SCRIPTS: 40
+  TEXTURE_IMAGE_SIZE: 1400
+GLOBALS:
+  CONSOLE_VERBOSE_LEVEL: 20
+  DEVICE: cuda
+  EXPR_NAME: strain_test_9
+  FILE_VERBOSE_LEVEL: 10
+  SEED: 1024
+NET:
+  BLOCKS: 14
+  DECODER:
+    BLOCKS: 2
+    NUM_HEADS: 8
+  FEATURE_EXTRACT_DIM: 64
+  PATCH_SIZE: 7
+  RESGCN:
+    ENCODER_TYPE: l
+    GCN_BLOCK_TYPE: res+
+    GCN_FILTERS: 64
+    GCN_GAT_HEADS: 1
+  VIT:
+    NUM_HEADS: 8
+TEST:
+  BATCH_SIZE: 4
+  PAIRING_ALL:
+    ASSEMBLER_TYPE: Kruskal
+    DESISION_THRES: 0.5
+    K: 5.0
+    K_DENOISE: 30.0
+    MATCHING_DECODER: CrossAttn
+    MATCHING_FEATURE_EXTRACT: ResGCN
+    MATCHING_FEATURE_FUSE: Attention
+    MATCHING_STAT_DICT_PATH: ./results/pex_2000/classify_pex2000/parameter/checkpoint_best.tar
+    PAIRING_FEATURE_EXTRACT: ResGCN
+    PAIRING_FEATURE_FUSE: Attention
+    PAIRING_STAT_DICT_PATH: ./results/pex_2000/pairing_pex2000/parameter/checkpoint_best.tar
+    PICS_NUM: 9
+    SCORE_EVAL_TYPE: CNN
+  RES_SAVE_PATH: ./results/pex_2000/strain_test/9
+  STAT_DICT_PATH: not_use
+  TEST_DATA_PATH: ./dataset/2000_pex/test_set.pkl
+  TYPE: pairing_all
